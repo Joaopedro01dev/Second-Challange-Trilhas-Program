@@ -9,23 +9,31 @@
 
 <body>
   <main class="pagina-inscricao">
+
     <section class="painel-formulario">
       <h1 id="titulo-formulario">Formulário de inscrição</h1>
+      <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+
       <form id="formulario-inscricao">
-        
+        <fieldset>
+          <legend>Informações do participante</legend>
+
+          <div class="campo-formulario">
+            <label for="nome-completo">Nome completo</label>
+            <input id="nome-completo" name="nomeCompleto" type="text" autocomplete="name" placeholder="Digite seu nome completo" required>
+          </div>
+        </fieldset>
       </form>
     </section>
 
     <aside class="painel-imagens" aria-label="Identidade visual do Programa Trilhas">
-      <img
-        class="ilustracao"
-        src="assets/Ilustration.png"
-        alt="Ilustração de uma pessoa estudando"
-      >
+      <img class="ilustracao" src="assets/Ilustration.png" alt="Ilustração de uma pessoa estudando">
+      
       <div class="logos">
         <img src="assets/logo-trilhas.png" alt="Logo do Programa Trilhas">
         <img src="assets/logo-inova.png" alt="Logo Inova Maranhão">
       </div>
+
     </aside>
   </main>
 </body>
