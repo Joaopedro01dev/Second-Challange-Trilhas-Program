@@ -1,6 +1,10 @@
 const formulario = document.querySelector("#formulario-inscricao");
+
 const campoTelefone = document.querySelector("#telefone");
 const erroTelefone = document.querySelector("#erro-telefone");
+
+const campoEmail = document.querySelector("#email");
+const erroEmail = document.querySelector("#erro-email");
 
 const dddsValidos = new Set([
   "11", "12", "13", "14", "15", "16", "17", "18", "19",
@@ -15,6 +19,7 @@ const dddsValidos = new Set([
 ]);
 
 let telefoneFoiTocado = false;
+let emailFoiTocado = false;
 let formularioFoiEnviado = false;
 
 function validarTelefone(){
@@ -43,6 +48,24 @@ function validarTelefone(){
   return mensagem === "";
 }
 
+function validarEmail(){
+  const email = campoEmail.value.trim();
+  const formatoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  let mensagem = "";
+
+  if(email === ""){
+    mensagem = "Informe seu e-mail.";
+  }
+  else if(!formatoValido){
+    mensagem = "Informe um e-mail válido, com @ e domínio.";
+  }
+
+  erroEmail.textContent = mensagem;
+  erroEmail.hidden = mensagem === "";
+  campoEmail.setAttribute("aria-invalid", String(mensagem !== ""));
+  return mensagem === "";
+}
+
 campoTelefone.addEventListener("blur", () => {
   telefoneFoiTocado = true;
   validarTelefone();
@@ -52,17 +75,32 @@ campoTelefone.addEventListener("input", () => {
   if(telefoneFoiTocado || formularioFoiEnviado) validarTelefone();
 });
 
+campoEmail.addEventListener("blur", () => {
+  emailFoiTocado = true;
+  validarEmail();
+});
+
+campoEmail.addEventListener("input", () => {
+  if(emailFoiTocado || formularioFoiEnviado) validarEmail();
+});
+
 formulario.addEventListener("submit", (event) => {
   event.preventDefault();
   formularioFoiEnviado = true;
   telefoneFoiTocado = true;
+  emailFoiTocado = true;
   validarTelefone();
+  validarEmail();
 });
 
 formulario.addEventListener("reset", () => {
   telefoneFoiTocado = false;
+  emailFoiTocado = false;
   formularioFoiEnviado = false;
   erroTelefone.textContent = "";
   erroTelefone.hidden = true;
   campoTelefone.removeAttribute("aria-invalid");
+  erroEmail.textContent = "";
+  erroEmail.hidden = true;
+  campoEmail.removeAttribute("aria-invalid");
 });
