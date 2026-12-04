@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Formulário de inscrição</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -14,7 +15,7 @@
       <h1 id="titulo-formulario">Formulário de inscrição</h1>
       <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
 
-      <form id="formulario-inscricao">
+      <form id="formulario-inscricao" novalidate>
         <fieldset>
           <legend>Informações do participante</legend>
 
@@ -25,12 +26,14 @@
 
           <div class="campo-formulario">
             <label for="data-nascimento">Data de nascimento</label>
-            <input id="data-nascimento" name="dataNascimento" type="date" autocomplete="bday" required>
+            <input id="data-nascimento" name="dataNascimento" type="date" autocomplete="bday" aria-describedby="erro-data-nascimento" required>
+            <small id="erro-data-nascimento" class="mensagem-erro" aria-live="polite" hidden></small>
           </div>
 
           <div class="campo-formulario">
             <label for="cpf">CPF</label>
-            <input id="cpf" name="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" required>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" aria-describedby="erro-cpf" required>
+            <small id="erro-cpf" class="mensagem-erro" aria-live="polite" hidden></small>
           </div>
 
           <div class="campo-formulario">
@@ -45,12 +48,14 @@
 
           <div class="campo-formulario">
             <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" aria-describedby="erro-email" required>
+            <small id="erro-email" class="mensagem-erro" aria-live="polite" hidden></small>
           </div>
 
           <div class="campo-formulario">
             <label for="telefone">Telefone</label>
-            <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="15" required>
+            <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="15" aria-describedby="erro-telefone" required>
+            <small id="erro-telefone" class="mensagem-erro" aria-live="polite" hidden></small>
           </div>
         </fieldset>
 
