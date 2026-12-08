@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <title>Formulário de inscrição</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -21,7 +24,8 @@
 
           <div class="campo-formulario">
             <label for="nome-completo">Nome completo</label>
-            <input id="nome-completo" name="nomeCompleto" type="text" autocomplete="name" placeholder="Digite seu nome completo" required>
+            <input id="nome-completo" name="nomeCompleto" type="text" autocomplete="name" placeholder="Digite seu nome completo" aria-describedby="erro-nome-completo" required>
+            <small id="erro-nome-completo" class="mensagem-erro" aria-live="polite" hidden></small>
           </div>
 
           <div class="campo-formulario">
@@ -38,12 +42,13 @@
 
           <div class="campo-formulario">
             <label for="sexo">Sexo</label>
-            <select id="sexo" name="sexo" required>
+            <select id="sexo" name="sexo" aria-describedby="erro-sexo" required>
               <option value="" selected disabled>Selecione</option>
               <option value="feminino">Feminino</option>
               <option value="masculino">Masculino</option>
               <option value="prefiro-nao-informar">Prefiro não informar</option>
             </select>
+            <small id="erro-sexo" class="mensagem-erro" aria-live="polite" hidden></small>
           </div>
 
           <div class="campo-formulario">
@@ -60,17 +65,20 @@
         </fieldset>
 
         <div class="aceite-termos">
-          <input id="aceite-termos" name="aceiteTermos" type="checkbox" required>
+          <input id="aceite-termos" name="aceiteTermos" type="checkbox" aria-describedby="erro-aceite-termos" required>
           <label for="aceite-termos">
-            Declaro que li e concordo com os Termos e Condições e com a Política de Privacidade.
+            Declaro que li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a>.
           </label>
         </div>
+        <small id="erro-aceite-termos" class="mensagem-erro" aria-live="polite" hidden></small>
 
         <div class="acoes-formulario">
-          <button type="reset">Cancelar</button>
-          <button type="submit">Fazer inscrição</button>
+          <button class="botao botao-secundario" type="reset">Cancelar</button>
+          <button class="botao botao-primario" type="submit">Fazer inscrição</button>
         </div>
       </form>
+
+      <p id="mensagem-sucesso" class="mensagem-sucesso" role="status" hidden></p>
     </section>
 
     <aside class="painel-imagens" aria-label="Identidade visual do Programa Trilhas">
